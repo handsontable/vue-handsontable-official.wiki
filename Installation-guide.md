@@ -56,11 +56,6 @@ Simple setup would include:
 </template>
 
 <script>
-  import moment from 'moment';
-  import numbro from 'numbro';
-  import pikaday from 'pikaday';
-  import Zeroclipboard from 'zeroclipboard';
-  import Handsontable from 'handsontable';
   import HotTable from 'vue-handsontable-official';
   import Vue from 'vue';
 
@@ -69,7 +64,7 @@ Simple setup would include:
       return {
         root: 'test-hot',
         hotSettings: {
-          data: Handsontable.helper.createSpreadsheetData(40, 40),
+          data: yourDataObject,
           colHeaders: true
         }
       };
@@ -91,13 +86,8 @@ Simple setup would include:
 ```
 
 There are a few important elements here:
-* Import the Handsontable dependencies, along with `HotTable` and `Vue`:
+* Import `HotTable` and `Vue`:
 ```javascript
-  import moment from 'moment';
-  import numbro from 'numbro';
-  import pikaday from 'pikaday';
-  import Zeroclipboard from 'zeroclipboard';
-  import Handsontable from 'handsontable';
   import HotTable from 'vue-handsontable-official';
   import Vue from 'vue';
 ```
@@ -111,7 +101,7 @@ There are a few important elements here:
       return {
         root: 'test-hot',
         hotSettings: {
-          data: Handsontable.helper.createSpreadsheetData(40, 40),
+          data: yourDataObject,
           colHeaders: true
         }
       };
@@ -141,30 +131,6 @@ new Vue({
 #### `webpack.config.js`
 Simply point your `entry` property to `index.js` and use a standard babel/vue setup. 
 
-However, to make Handsontable work properly, wee'll also need to expose all of the Handsontable's dependencies to the global context:
-```js
-module: {
- loaders: [
- {
-    test: require.resolve('numbro'),
-    loader: 'expose-loader?numbro'
-  },
-  {
-    test: require.resolve('moment'),
-    loader: 'expose-loader?moment'
-  },
-  {
-    test: require.resolve('pikaday'),
-    loader: 'expose-loader?Pikaday'
-  },
-  {
-    test: require.resolve('zeroclipboard'),
-    loader: 'expose-loader?ZeroClipboard'
-  },
-  ]
-}
-```
-
 When you're done with that, build a package using `webpack`, include the resulting bundle file in your HTML page, and everything should be ready.
 
 <br>
@@ -172,24 +138,6 @@ When you're done with that, build a package using `webpack`, include the resulti
 ## Handsontable Pro
 To make `vue-handsontable-official` work with Handsontable Pro, recreate all the steps from the [Community Edition tutorial above](#handsontable-community-edition), along with these changes:
 
-* Handsontable Pro, when used with Webpack, needs to have one additional dependency added:
-```js
-import {Parser} from 'hot-formula-parser';
-```
-Be sure to import it before `Handsontable`. (In our example, you can do it in the `simpleApp.vue` file)
-
-The `hot-formula-parser` needs to be exposed as well as the other dependencies. So extend your `webpack.config.js` configuration with:
-```js
-module : {
-    loaders : [
-      // ... all the loaders from HOT CE tutorial ...
-      {
-        test: require.resolve('hot-formula-parser/dist/formula-parser.js'),
-        loader: 'expose-loader?formulaParser'
-      }
-    ]
-  }
-```
 * The `vue-handsontable-official` component expects Handsontable to be available as a `handsontable` package, which causes a problem, because the Pro version installs itself as `handsontable-pro`. To go over this hiccup, add this section to `webpack.config.js`:
 ```js
 module.exports = {
