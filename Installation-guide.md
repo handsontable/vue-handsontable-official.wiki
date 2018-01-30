@@ -13,6 +13,10 @@ npm install vue-handsontable-official
 
 (If you don't want to use `npm`, you can always clone the [vue-handsontable-official repo on Github](https://github.com/handsontable/vue-handsontable-official) and use the `HotTable.vue` file located in the `/src/` directory.)
 
+**Please note, that since version `1.1.0`, you'll need to install `handsontable` separately, alongside the wrapper!**
+```
+npm install handsontable
+```
 <br>
 
 ## Handsontable Community Edition
