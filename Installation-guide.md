@@ -1,66 +1,31 @@
-# `vue-handsontable-official` installation guide
-1. [Basic installation](#basic-installation)
-2. [With Handsontable Community Edition](#handsontable-community-edition)
-3. [With Handsontable Pro](#handsontable-pro)
+## Table of contents
+1. [Installation ](#installation)
+2. [Basic usage](#basic-usage)
+3. [Examples](#examples)
+4. [License](#license)
+5. [Contact](#contact)
+6. [Other wrappers](#other-wrappers)
 
-<br>
+## Installation
 
-## Basic installation
-To install the component, use our npm package:
-```
-npm install vue-handsontable-official
-```
+The installation process is slightly different, depending on whether you're using [Handsontable](https://github.com/handsontable/handsontable/) or [Handsontable Pro](https://github.com/handsontable/handsontable-pro/).
+For detailed instructions, see their respective `README` files:
 
-(If you don't want to use `npm`, you can always clone the [vue-handsontable-official repo on Github](https://github.com/handsontable/vue-handsontable-official) and use the `HotTable.vue` file located in the `/src/` directory.)
+- [Installation with Handsontable CE](https://github.com/handsontable/vue-handsontable-official/wiki/Installation-with-Handsontable-CE)
+- [Installation with Handsontable Pro](https://github.com/handsontable/vue-handsontable-official/wiki/Installation-with-Handsontable-Pro)
 
-**Please note, that since version `1.1.0`, you'll need to install `handsontable` separately, alongside the wrapper!**
-```
-npm install handsontable
-```
-<br>
-
-## Handsontable Community Edition
-Using `vue-handsontable-official` with [Handsontable Community Edition](https://github.com/handsontable/handsontable) is pretty straightforward.
-In the example below, we're going to use [Webpack](https://github.com/webpack/webpack) along with [Babel](https://babeljs.io/) to build a simple Vue app.
-
-
-If you have any trouble with this example, please take a look at the `/demo/` directory in the `vue-handsontable-official` repo - it's a live (and extended) version of the setup we're going through here.
-
-#### `index.html`
-Alright! Firstly, let's setup a simple HTML page:
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>vue-handsontable-official test</title>
-</head>
-<body>
-
-<div id="sampleApp">
-  <SampleApp></SampleApp>
-</div>
-
-</body>
-</html>
-```
-
-Note, that we've created a `div` with `id="sampleApp"` and a `SampleApp` tag inside it. 
-The Handsontable instance will be eventually mounted there.
-
-#### `sampleApp.vue`
-Let's create a `sampleApp.vue` file, a component with a child-component of `HotTable` (imported from `vue-handsontable-official`).
-Simple setup would include:
+## Basic usage
+The wrapper creates a `<HotTable>` component. You can use it just like any other Vue component. For example:
 
 ```vue
 <template>
-  <div id="example-container" class="wrapper">
-      <HotTable :root="root" :settings="hotSettings"></HotTable>
+  <div id="hot-preview">
+    <HotTable :root="root" :settings="hotSettings"></HotTable>
   </div>
 </template>
 
 <script>
-  import HotTable from 'vue-handsontable-official';
+  import HotTable from '@handsontable/vue'; // or `import HotTable from '@handsontable-pro/vue';` for the Pro version
   import Vue from 'vue';
 
   export default {
@@ -68,18 +33,18 @@ Simple setup would include:
       return {
         root: 'test-hot',
         hotSettings: {
-          data: yourDataObject,
+          data: [['sample', 'data']],
           colHeaders: true
         }
       };
     },
-    name: 'SampleApp',
     components: {
       HotTable
     }
   }
 </script>
 
+<style src="../node_modules/handsontable/dist/handsontable.full.css"></style>
 <style>
   #test-hot {
     width: 600px;
@@ -89,69 +54,32 @@ Simple setup would include:
 </style>
 ```
 
-There are a few important elements here:
-* Import `HotTable` and `Vue`:
-```javascript
-  import HotTable from 'vue-handsontable-official';
-  import Vue from 'vue';
+Note, that you can pass options to Handsontable either as:
+* individual component properties
+```jsx
+<HotTable root="hot-example" :data="hotData" :rowHeaders="true"/>
 ```
-* Mount the `HotTable` element and pass `root` and `settings` properties through it. Both of them are defined in the `data` property of the component definition. 
-```
-<HotTable :root="root" :settings="hotSettings"></HotTable>
-```
-
-* The data definition:
-``` data: function() {
-      return {
-        root: 'test-hot',
-        hotSettings: {
-          data: yourDataObject,
-          colHeaders: true
-        }
-      };
-    },
-```
-It's worth noting here, that you can pass all the Handsontable settings either individually (for example, `:colHeaders="colHeaders"` etc) or as a part of a bulk `settings` object, just like in this example.
-* Include the `HotTable` component:
-```
-components: {
-    HotTable
-}
+* an object passed to a single `settings` property
+```jsx
+<HotTable root="hot-example" :settings="settingsObject" />
 ```
 
-#### `index.js`
-This will be an entry point for building with Webpack. Let's define it as:
-```javascript
-import Vue from 'vue';
-import SampleApp from './sampleApp.vue';
+The `root` property declares the `id` of the root element for the table. It is optional - if it isn't provided, the table will get a randomly generated `id`.
 
-Vue.component('sampleapp', SampleApp);
+## Examples
+- https://codepen.io/js-ziggle/pen/pLaaVj - A simple `@handsontable/vue` implementation.
 
-new Vue({
-  el: '#sampleApp',
-});
-```
+## License
+`vue-handsontable-official` is released under the [MIT license](https://github.com/handsontable/vue-handsontable-official/blob/master/LICENSE).
+Copyrights belong to Handsoncode sp. z o.o.
 
-#### `webpack.config.js`
-Simply point your `entry` property to `index.js` and use a standard babel/vue setup. 
+## Contact
+Feel free to give us feedback on this wrapper using this [contact form](https://handsontable.com/contact.html) or write directly at hello@handsontable.com.
 
-When you're done with that, build a package using `webpack`, include the resulting bundle file in your HTML page, and everything should be ready.
+## Other Wrappers
+Handsontable comes with more wrappers and directives for popular frameworks:
 
-<br>
-
-## Handsontable Pro
-To make `vue-handsontable-official` work with Handsontable Pro, recreate all the steps from the [Community Edition tutorial above](#handsontable-community-edition), along with these changes:
-
-* The `vue-handsontable-official` component expects Handsontable to be available as a `handsontable` package, which causes a problem, because the Pro version installs itself as `handsontable-pro`. To go over this hiccup, add this section to `webpack.config.js`:
-```js
-module.exports = {
-  // ...
-  resolve: {
-    alias: {
-      handsontable: path.resolve(__dirname, 'node_modules/handsontable-pro')
-    }
-  },
-  // ...
-}
-```
-where `'node_modules/handsontable-pro'` is the path to the location of `handsontable-pro`. If it's installed to a different directory than *node_modules*, please change it.
+- [hot-table](https://github.com/handsontable/hot-table) (Polymer - WebComponents)
+- [ngHandsontable](https://github.com/handsontable/ngHandsontable) (Angular 1)
+- [angular-handsontable](https://github.com/handsontable/angular-handsontable) (Angular)
+- [react-handsontable](https://github.com/handsontable/react-handsontable) (React)
